@@ -1,0 +1,26 @@
+{
+  "key_name": "app-server-key",
+  "can_access": [
+    {
+      "resource": "Storage Bucket - user-uploads",
+      "leads_to": [
+        "Customer Profile Photos",
+        "Backup Config Files"
+      ]
+    },
+    {
+      "resource": "Database - customer_orders",
+      "leads_to": [
+        "Customer Emails",
+        "Payment Tokens",
+        "Admin Password Backup"
+      ]
+    },
+    {
+      "resource": "Logging Service",
+      "leads_to": [
+        "Server Debug Logs"
+      ]
+    }
+  ]
+}
