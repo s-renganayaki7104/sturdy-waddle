@@ -1,0 +1,41 @@
+{
+  "key_name": "app-server-role",
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "S3FullAccess",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::customer-payment-backups/*"
+    },
+    {
+      "Sid": "DatabaseAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:DeleteTable"
+      ],
+      "Resource": "arn:aws:dynamodb:us-east-1:123456789012:table/customer_orders"
+    },
+    {
+      "Sid": "SecretsAccess",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "arn:aws:secretsmanager:us-east-1:123456789012:secret:admin-password-*"
+    },
+    {
+      "Sid": "LoggingAccess",
+      "Effect": "Allow",
+      "Action": [
+        "logs:GetLogEvents",
+        "logs:DescribeLogStreams"
+      ],
+      "Resource": "arn:aws:logs:us-east-1:123456789012:log-group:/app/server-debug"
+    }
+  ]
+}
