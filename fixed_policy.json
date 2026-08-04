@@ -36,6 +36,19 @@
         "logs:DescribeLogStreams"
       ],
       "Resource": "arn:aws:logs:us-east-1:123456789012:log-group:/app/server-debug"
+    },
+    {
+      "Sid": "IAMWildcard",
+      "Effect": "Allow",
+      "Action": "iam:*",
+      "Resource": "*",
+      "_review_needed": "Resource is '*' (applies to everything). This was NOT auto-removed because deleting it could break real access this identity needs -- a human should scope this down to a specific ARN."
+    },
+    {
+      "Sid": "PassRoleAccess",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::123456789012:role/AdminRole"
     }
   ]
 }

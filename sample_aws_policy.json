@@ -45,6 +45,12 @@
       "Effect": "Allow",
       "Action": "iam:*",
       "Resource": "*"
+    },
+    {
+      "Sid": "PassRoleAccess",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::123456789012:role/AdminRole"
     }
   ]
 }

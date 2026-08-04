@@ -1,0 +1,42 @@
+{
+  "_disclaimer": "These weights are a SIMPLIFIED HEURISTIC, not derived from a formal risk framework (e.g. FAIR, DREAD) or real incident data. They exist to rank permissions relative to each other for demo/triage purposes, not to serve as an authoritative severity score. A production version would calibrate these against real breach/incident data.",
+
+  "action_verb_risk": {
+    "*": 15,
+    "delete": 8,
+    "put": 4,
+    "write": 4,
+    "get": 1,
+    "describe": 1,
+    "scan": 1,
+    "list": 1
+  },
+
+  "high_stakes_services": {
+    "iam": 10,
+    "secretsmanager": 6,
+    "kms": 6,
+    "sts": 8
+  },
+
+  "_privilege_escalation_note": "These specific actions are well-known AWS privilege-escalation primitives (see: https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/). They're scored separately from the generic verb-matching above because keyword matching alone (e.g. 'delete' in verb) misses them entirely -- PassRole doesn't contain any of our generic risk words but is one of the most dangerous IAM actions that exists.",
+  "privilege_escalation_actions": {
+    "iam:passrole": 20,
+    "iam:attachrolepolicy": 20,
+    "iam:attachuserpolicy": 18,
+    "iam:putrolepolicy": 20,
+    "iam:putuserpolicy": 18,
+    "iam:createaccesskey": 18,
+    "iam:updateassumerolepolicy": 18,
+    "iam:addusertogroup": 12,
+    "iam:createpolicyversion": 15,
+    "iam:setdefaultpolicyversion": 15,
+    "sts:assumerole": 15
+  },
+
+  "sensitive_resource_words": [
+    "password", "secret", "admin", "payment", "backup", "token",
+    "pii", "customer", "financial", "payroll", "database",
+    "credential", "confidential", "private"
+  ]
+}
